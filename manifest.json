@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Silitireng — AI Reply Assistant for X",
+  "short_name": "Silitireng",
+  "version": "1.0.0",
+  "description": "Auto-kategorisasi tweet & generate reply natural (ID/EN) pakai OpenRouter, langsung dari timeline X.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://pro.x.com/*",
+        "https://pro.twitter.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Silitireng"
+  }
+}

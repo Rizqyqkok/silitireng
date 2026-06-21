@@ -1,0 +1,72 @@
+.sltr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  margin-left: 8px;
+  border-radius: 9999px;
+  background: rgba(120, 80, 255, 0.12);
+  color: rgb(150, 110, 255);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(150, 110, 255, 0.35);
+  transition: background 0.15s;
+  user-select: none;
+}
+.sltr-btn:hover {
+  background: rgba(150, 110, 255, 0.22);
+}
+.sltr-btn.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.sltr-panel {
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  font-size: 14px;
+  color: #e7e9ea;
+}
+
+.sltr-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.sltr-badge.hot { background: #ff4d4d33; color: #ff6b6b; }
+.sltr-badge.relevant { background: #ffd43b33; color: #ffd43b; }
+.sltr-badge.skip { background: #6c757d33; color: #adb5bd; }
+
+.sltr-reason {
+  color: #8b98a5;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.sltr-reply-option {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: #202327;
+  cursor: pointer;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+.sltr-reply-option:hover {
+  border-color: rgb(150, 110, 255);
+  background: #221c32;
+}
+
+.sltr-error {
+  color: #ff6b6b;
+  font-size: 13px;
+}

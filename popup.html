@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Silitireng</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      background: #0d0e10;
+      color: #e7e9ea;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub {
+      font-size: 12px;
+      color: #8b98a5;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #c5cdd3;
+    }
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #2f3336;
+      background: #16181c;
+      color: #e7e9ea;
+      font-size: 13px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: rgb(150, 110, 255);
+    }
+    button {
+      width: 100%;
+      padding: 9px;
+      border-radius: 9999px;
+      border: none;
+      background: rgb(150, 110, 255);
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: rgb(135, 95, 240); }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+    }
+    .status.ok { color: #4ade80; }
+    .status.err { color: #ff6b6b; }
+    .hint {
+      font-size: 11px;
+      color: #6b7785;
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+    a { color: rgb(150, 110, 255); }
+  </style>
+</head>
+<body>
+  <h1>🪶 Silitireng</h1>
+  <div class="sub">AI reply assistant untuk X — powered by 9Router</div>
+
+  <label for="baseUrl">9Router Base URL</label>
+  <input type="text" id="baseUrl" placeholder="http://localhost:20128/v1" />
+  <div class="hint">Default kalau 9Router jalan di komputer ini. Ganti ke URL VPS kalau hosted remote.</div>
+
+  <label for="apiKey">9Router API Key</label>
+  <input type="password" id="apiKey" placeholder="sk_9router..." />
+  <div class="hint">Ambil di 9Router Dashboard (<a href="http://localhost:20128/dashboard" target="_blank">localhost:20128/dashboard</a>)</div>
+
+  <label for="model">Model</label>
+  <input list="model-presets" id="model" placeholder="kr/claude-sonnet-4.5" />
+  <datalist id="model-presets">
+    <option value="kr/claude-sonnet-4.5">
+    <option value="kr/claude-haiku-4.5">
+    <option value="kr/glm-5">
+    <option value="kr/MiniMax-M2.5">
+    <option value="oc/auto">
+    <option value="glm/glm-5.1">
+    <option value="minimax/MiniMax-M2.7">
+    <option value="cc/claude-sonnet-4-6">
+  </datalist>
+  <div class="hint">Prefix nentuin provider: kr/ = Kiro (free unlimited), glm/ = GLM, cc/ = Claude Code subscription, dll. Bisa juga nama combo kamu sendiri.</div>
+
+  <button id="saveBtn">Save</button>
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
